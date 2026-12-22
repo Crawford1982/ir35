@@ -1039,7 +1039,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
           <div class="form-group full">
             <label class="toggle-label" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
               <input type="checkbox" id="c-optimise" onchange="toggleOptimalSalary('c', this.checked)">
-              <span>Optimise salary (best of £9,100 vs £12,570)</span>
+              <span>Optimise salary (best of £5,000 vs £12,570)</span>
             </label>
             <span class="toggle-sub" style="display:block;margin-top:4px;">Picks the director salary that gives you the highest take-home.</span>
           </div>
@@ -1133,7 +1133,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
           <div class="form-group full">
             <label class="toggle-label" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
               <input type="checkbox" id="o-optimise" onchange="toggleOptimalSalary('o', this.checked)">
-              <span>Optimise salary (best of £9,100 vs £12,570)</span>
+              <span>Optimise salary (best of £5,000 vs £12,570)</span>
             </label>
             <span class="toggle-sub" style="display:block;margin-top:4px;">Picks the salary that maximises your take-home.</span>
           </div>
@@ -1737,7 +1737,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 
     <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:20px;">
       <div style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Outside IR35 (Ltd Company)</div>
-      <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:10px;">You pay yourself a small salary — the calculator defaults to £9,100 (just below the employer NI secondary threshold, eliminating employer NI entirely) and extracts remaining profit as dividends. Some accountants instead recommend £12,570 (the personal allowance) to use all tax-free income but accepting a small employer NI cost — the optimal choice depends on your profit level. Corporation Tax uses marginal relief (19–25% between £50k–£250k). Dividend tax applies the £500 allowance then the relevant rate.</p>
+      <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:10px;">You pay yourself a small salary — the calculator picks whichever of £5,000 (the employer NI secondary threshold) or £12,570 (the personal allowance) leaves you more and extracts remaining profit as dividends. Some accountants instead recommend £12,570 (the personal allowance) to use all tax-free income but accepting a small employer NI cost — the optimal choice depends on your profit level. Corporation Tax uses marginal relief (19–25% between £50k–£250k). Dividend tax applies the £500 allowance then the relevant rate.</p>
       <p style="font-size:12px;color:var(--text3);line-height:1.6;">Source: <a href="https://www.gov.uk/corporation-tax-rates" target="_blank" rel="noopener" style="color:var(--text3);text-decoration:underline;">HMRC Corp Tax rates</a> · <a href="https://www.gov.uk/tax-on-dividends" target="_blank" rel="noopener" style="color:var(--text3);text-decoration:underline;">HMRC Dividend Tax</a></p>
     </div>
 
@@ -1867,12 +1867,16 @@ const TAX_2025_26 = {
   dividendAllowance: 500,
   dividendBasic: 0.0875,
   dividendHigher: 0.3375,
-  dividendAdditional: 0.3938,
+  dividendAdditional: 0.3935,
+  scotStarterTop: 15397,
+  scotBasicTop: 27491,
 };
 const TAX_2026_27 = {
   ...TAX_2025_26,
   dividendBasic: 0.1075,   // Apr 2026
   dividendHigher: 0.3575,
+  scotStarterTop: 16537,
+  scotBasicTop: 29526,
   dividendAdditional: 0.3935,
 };
 let TAX = { ...TAX_2025_26 };
@@ -1893,19 +1897,24 @@ function updateSidebarTaxRates() {
   if (dh) dh.textContent = (TAX.dividendHigher * 100).toFixed(2) + '%';
 }
 
-// Scotland income tax
-const SCOTLAND = {
-  bands: [
-    { from: 12570, to: 14667, rate: 0.19 },
-    { from: 14667, to: 25296, rate: 0.20 },
-    { from: 25296, to: 43662, rate: 0.21 },
-    { from: 43662, to: 75000, rate: 0.42 },
-    { from: 75000, to: 125140, rate: 0.45 },
-    { from: 125140, to: Infinity, rate: 0.48 }
-  ]
-};
+// Scotland income tax: upper limit of each band as taxable income (gov.uk/scottish-income-tax)
+function scottishBands() {
+  const pa = TAX.personalAllowance;
+  return [
+    [TAX.scotStarterTop - pa, 0.19],
+    [TAX.scotBasicTop - pa, 0.20],
+    [43662 - pa, 0.21],
+    [75000 - pa, 0.42],
+    [125140, 0.45],
+    [Infinity, 0.48]
+  ];
+}
 
 // ── Helpers ──
+// Analytics events: a no-op until the visitor accepts cookies and gtag exists
+function gaEvent(name, params) {
+  if (typeof gtag === 'function') gtag('event', name, params || {});
+}
 function fmt(n) {
   return '£' + Math.round(n).toLocaleString('en-GB');
 }
@@ -1919,29 +1928,21 @@ function personalAllowanceTapered(grossIncome) {
 }
 
 // ── Income Tax ──
-function calcIncomeTax(income, region) {
-  const pa = personalAllowanceTapered(income);
+// totalIncome (salary plus dividends) decides how much personal allowance is left
+function calcIncomeTax(income, region, totalIncome) {
+  const pa = personalAllowanceTapered(totalIncome === undefined ? income : totalIncome);
   const taxable = Math.max(0, income - pa);
-  if (region === 'scotland') {
-    let tax = 0;
-    let rem = taxable;
-    const adjBands = SCOTLAND.bands.map(b => ({ from: Math.max(0, b.from - 12570), to: b.to === Infinity ? Infinity : b.to - 12570, rate: b.rate }));
-    for (const band of adjBands) {
-      if (rem <= 0) break;
-      const bandWidth = band.to === Infinity ? rem : Math.max(0, Math.min(band.to, taxable) - band.from);
-      const inBand = Math.min(rem, bandWidth);
-      tax += inBand * band.rate;
-      rem -= inBand;
-    }
-    return tax;
+  const basicBand = TAX.basicThreshold - TAX.personalAllowance;
+  const bands = region === 'scotland' ? scottishBands() : [
+    [basicBand, TAX.basicRate],
+    [TAX.higherThreshold, TAX.higherRate],
+    [Infinity, TAX.additionalRate]
+  ];
+  let tax = 0, lower = 0;
+  for (const [upper, rate] of bands) {
+    tax += Math.max(0, Math.min(taxable, upper) - lower) * rate;
+    lower = upper;
   }
-  let tax = 0;
-  const b1 = Math.min(taxable, TAX.basicThreshold - pa);
-  tax += Math.max(0, b1) * TAX.basicRate;
-  const h1 = Math.min(taxable, TAX.higherThreshold - pa) - Math.max(0, TAX.basicThreshold - pa);
-  tax += Math.max(0, h1) * TAX.higherRate;
-  const a1 = taxable - Math.max(0, TAX.higherThreshold - pa);
-  tax += Math.max(0, a1) * TAX.additionalRate;
   return tax;
 }
 
@@ -1969,29 +1970,23 @@ function calcCorpTax(profit) {
   if (profit <= TAX.corpTaxThreshold) return profit * TAX.corpTaxSmall;
   if (profit >= TAX.corpTaxUpper) return profit * TAX.corpTaxMain;
   // Marginal relief
-  const fraction = (TAX.corpTaxUpper - profit) / (TAX.corpTaxUpper - TAX.corpTaxThreshold);
-  const marginalRelief = (TAX.corpTaxMain - TAX.corpTaxSmall) * fraction * profit;
+  const marginalRelief = (TAX.corpTaxUpper - profit) * 3 / 200;
   return profit * TAX.corpTaxMain - marginalRelief;
 }
 
 // ── Dividend Tax ──
-function calcDividendTax(dividends, otherIncome, region) {
-  if (dividends <= TAX.dividendAllowance) return 0;
-  const taxableDivs = dividends - TAX.dividendAllowance;
-  // determine which tax band the dividends fall in
-  const pa = personalAllowanceTapered(otherIncome + dividends);
-  const basicBandUsed = Math.max(0, Math.min(otherIncome, TAX.basicThreshold) - pa);
-  const basicRemaining = Math.max(0, (TAX.basicThreshold - pa) - basicBandUsed);
-  let tax = 0;
-  let rem = taxableDivs;
-  const inBasic = Math.min(rem, basicRemaining);
-  tax += inBasic * TAX.dividendBasic;
-  rem -= inBasic;
-  const inHigher = Math.min(rem, TAX.higherThreshold - TAX.basicThreshold);
-  tax += Math.max(0, inHigher) * TAX.dividendHigher;
-  rem -= Math.max(0, inHigher);
-  tax += Math.max(0, rem) * TAX.dividendAdditional;
-  return tax;
+// Dividends sit on top of salary; dividend rates are UK-wide, including Scotland
+function calcDividendTax(dividends, salary) {
+  const pa = personalAllowanceTapered(salary + dividends);
+  const taxableDivs = Math.max(0, dividends - Math.max(0, pa - salary));
+  const start = Math.max(0, salary - pa);
+  const end = start + taxableDivs;
+  const from = start + Math.min(TAX.dividendAllowance, taxableDivs);
+  const basicBand = TAX.basicThreshold - TAX.personalAllowance;
+  const slice = (lower, upper) => Math.max(0, Math.min(end, upper) - Math.max(from, lower));
+  return slice(0, basicBand) * TAX.dividendBasic
+    + slice(basicBand, TAX.higherThreshold) * TAX.dividendHigher
+    + slice(TAX.higherThreshold, Infinity) * TAX.dividendAdditional;
 }
 
 // ═══════════════════════════════════════════════════
@@ -2014,9 +2009,9 @@ function outsideIR35(gross, salary, expenses, pension, accountant, vatFlatRate, 
 
   const dividends = afterCorpTax + vatBenefit;
   const incomeForBands = salary;
-  const incomeTax = calcIncomeTax(salary, region);
+  const incomeTax = calcIncomeTax(salary, region, salary + dividends);
   const employeeNI = calcEmployeeNI(salary);
-  const divTax = calcDividendTax(dividends, salary, region);
+  const divTax = calcDividendTax(dividends, salary);
   const personalTake = salary - incomeTax - employeeNI + dividends - divTax;
   return {
     gross,
@@ -2042,7 +2037,8 @@ function outsideIR35(gross, salary, expenses, pension, accountant, vatFlatRate, 
 // ═══════════════════════════════════════════════════
 function insideIR35(gross, region) {
   // Deemed payment: employer NI deducted first, then PAYE on the rest
-  const empNI = Math.max(0, gross - TAX.niSecondaryThreshold) * TAX.niSecondary;
+  // gross covers both the pay and the employer NI due on that pay
+  const empNI = Math.max(0, gross - TAX.niSecondaryThreshold) * TAX.niSecondary / (1 + TAX.niSecondary);
   const deemed = gross - empNI;
   const incomeTax = calcIncomeTax(deemed, region);
   const employeeNI = calcEmployeeNI(deemed);
@@ -2068,7 +2064,7 @@ function umbrellaCalc(assignmentRate, daysPerYear, weeklyMargin, pensionPct, exp
   const pensionAmt = gross * (pensionPct / 100);
   // Employer NI deducted from assignment rate before employee sees anything
   // Assignment rate = employer cost; subtract employer NI and umbrella margin
-  const employerNI = Math.max(0, gross - marginTotal - TAX.niSecondaryThreshold) * TAX.niSecondary;
+  const employerNI = Math.max(0, gross - marginTotal - pensionAmt - expenses - TAX.niSecondaryThreshold) * TAX.niSecondary / (1 + TAX.niSecondary);
   const grossSalary = gross - marginTotal - employerNI - pensionAmt - expenses;
   const incomeTax = calcIncomeTax(Math.max(0, grossSalary), 'england');
   const employeeNI = calcEmployeeNI(Math.max(0, grossSalary));
@@ -2095,11 +2091,11 @@ function permCalc(salary, region) {
   return { net: salary - incomeTax - employeeNI, incomeTax, employeeNI };
 }
 
-// ── Optimal director salary (best of £9,100 vs £12,570) ──
+// ── Optimal director salary (best of £5,000 vs £12,570) ──
 function getOptimalSalary(gross, expenses, pension, accountant, vat, region) {
-  const r1 = outsideIR35(gross, 9100, expenses, pension, accountant || 0, vat || 0, region);
+  const r1 = outsideIR35(gross, 5000, expenses, pension, accountant || 0, vat || 0, region);
   const r2 = outsideIR35(gross, 12570, expenses, pension, accountant || 0, vat || 0, region);
-  return r1.net >= r2.net ? 9100 : 12570;
+  return r1.net >= r2.net ? 5000 : 12570;
 }
 function applyOptimalSalary(prefix) {
   if (prefix === 'c') {

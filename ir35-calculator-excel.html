@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<!-- AdSense: static tag required for site verification. Consent defaults to denied below. -->
+<script>
+window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7456369134052118" crossorigin="anonymous"></script>
+
+
+<!-- GA4 Consent Mode v2 — cookieless pings by default, full tracking after consent -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="alternate" hreflang="en-GB" href="https://ir35guide.co.uk/ir35-calculator-excel.html">
+<title>IR35 Calculator Excel: Free Spreadsheet Download (2026/27)</title>
+<meta name="description" content="Download a free IR35 calculator in Excel: inside vs outside take-home, umbrella pay and a day rate converter for 2025/26 and 2026/27. No signup.">
+<link rel="canonical" href="https://ir35guide.co.uk/ir35-calculator-excel.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="IR35 Calculator Excel: Free Spreadsheet Download (2026/27)">
+<meta property="og:description" content="Download a free IR35 calculator in Excel: inside vs outside take-home, umbrella pay and a day rate converter for 2025/26 and 2026/27. No signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ir35guide.co.uk/ir35-calculator-excel.html">
+<meta property="og:image" content="https://ir35guide.co.uk/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IR35 Guide — UK IR35 calculator and contractor tax guides">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IR35 Calculator Excel: Free Spreadsheet Download (2026/27)">
+<meta name="twitter:description" content="Download a free IR35 calculator in Excel: inside vs outside take-home, umbrella pay and a day rate converter for 2025/26 and 2026/27. No signup.">
+<meta name="twitter:image" content="https://ir35guide.co.uk/og-image.png">
+<meta name="twitter:image:alt" content="IR35 Guide — UK IR35 calculator and contractor tax guides">
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0f1218;
+    --bg3: #151a22;
+    --border: #1e2a38;
+    --border2: #253344;
+    --text: #e2e8f0;
+    --text2: #8b9ab0;
+    --text3: #4a5568;
+    --accent: #00d4aa;
+    --accent2: #00b894;
+    --accent-dim: rgba(0,212,170,0.12);
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  header { border-bottom: 1px solid var(--border); padding: 0 24px; background: rgba(10,12,16,0.96); }
+  .header-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 8px; height: 56px; }
+  .logo { font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .logo span { color: var(--text2); font-weight: 400; }
+  .back-link { margin-left: auto; font-size: 13px; color: var(--text2); text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: all 0.15s; }
+  .back-link:hover { color: var(--text); background: var(--bg3); }
+
+  .page { max-width: 720px; margin: 0 auto; padding: 52px 24px 80px; }
+
+  .breadcrumb { font-size: 13px; margin-bottom: 16px; color: var(--text3); }
+  .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0; align-items: center; padding: 0; margin: 0; }
+  .breadcrumb li { display: inline-flex; align-items: center; }
+  .breadcrumb li:not(:last-child)::after { content: '/'; margin: 0 0.5rem; color: var(--border); }
+  .breadcrumb a { color: var(--text2); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb [aria-current="page"] { color: var(--text); font-weight: 500; }
+
+  .eyebrow { font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
+
+  h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .updated { font-size: 13px; color: var(--text3); font-family: var(--mono); margin-bottom: 40px; }
+
+  h2 { font-size: 18px; font-weight: 600; color: var(--text); margin: 36px 0 12px; letter-spacing: -0.3px; }
+  h2:first-of-type { margin-top: 0; }
+  p { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+  ul, ol { padding-left: 20px; margin-bottom: 14px; }
+  li { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 4px; }
+  strong { color: var(--text); font-weight: 600; }
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+
+  .info-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 20px 0;
+  }
+  .info-box p { margin: 0; font-size: 13px; }
+
+  .section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  footer { border-top: 1px solid var(--border); padding: 24px; background: var(--bg2); }
+  .footer-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-text { font-size: 12px; color: var(--text3); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-link { font-size: 12px; color: var(--text3); text-decoration: none; }
+  .footer-link:hover { color: var(--text2); }
+
+    /* ─── COOKIE BANNER ─── */
+    #cookie-banner {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 999;
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 -8px 32px rgba(0,0,0,0.3);
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    #cookie-banner.show { transform: translateY(0); }
+    #cookie-banner p { font-size: 13px; color: #94a3b8; flex: 1; min-width: 200px; line-height: 1.6; margin: 0; }
+    #cookie-banner a { color: #60a5fa; text-decoration: none; }
+    #cookie-banner a:hover { text-decoration: underline; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-accept {
+      padding: 8px 18px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-accept:hover { background: #1d4ed8; }
+    .btn-decline {
+      padding: 8px 16px;
+      background: none;
+      color: #94a3b8;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-decline:hover { color: #cbd5e1; border-color: #64748b; }
+  </style>
+  <script src="/consent.js" data-ga-id="G-N961MFHTCS" data-adsense="ca-pub-7456369134052118"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ir35guide.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "IR35 Calculator Excel: Free Spreadsheet Download (2026/27)", "item": "https://ir35guide.co.uk/ir35-calculator-excel.html"}]}</script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">ir35guide<span>.co.uk</span></a>
+    <a href="/#calculator" class="back-link">← Back to calculator</a>
+  </div>
+</header>
+<main class="page">
+<h1>IR35 calculator in Excel: free download</h1>
+<div class="updated">Updated 22 December 2026</div>
+<p>A spreadsheet version of the IR35 calculator, for keeping your figures offline or sharing them with an accountant. No signup and no email address needed.</p>
+<div class="info-box"><p><strong><a href="/ir35_calculator.xlsx" download="IR35_Calculator_ir35guide.co.uk.xlsx">Download the IR35 calculator (.xlsx)</a></strong></p></div>
+<div class="info-box"><p><strong>If you downloaded it before 22 December 2026, download it again.</strong> The earlier file overstated outside-IR35 take-home: it added the director's salary to company profit instead of deducting it, and it did not apply the 2026/27 dividend rates.</p></div>
+<h2>What is in the workbook</h2>
+<ul>
+<li><strong>Inside vs outside IR35:</strong> annual and monthly take-home, side by side.</li>
+<li><strong>Umbrella:</strong> pay after the umbrella margin, employer National Insurance and the Apprenticeship Levy.</li>
+<li><strong>Day rate converter:</strong> day rate, hourly rate and salary equivalents.</li>
+<li><strong>Tax rates:</strong> the 2025/26 and 2026/27 figures the formulas use.</li>
+</ul>
+<h2>How to use it</h2>
+<ol>
+<li>Open the <strong>Calculator</strong> sheet in Excel, LibreOffice or Google Sheets.</li>
+<li>Enter your day rate in C8 and days worked in C9.</li>
+<li>Set the tax year in C10 (2025/26 or 2026/27) and the region in C11 (England or Scotland).</li>
+<li>Enter your yearly accountancy costs in C12 and director salary in C13.</li>
+</ol>
+<h2>Worked example</h2>
+<p>At £500 a day for 220 days in 2026/27 (England), with £1,500 accountancy costs and a £12,570 salary, the spreadsheet gives about <strong>£69,200</strong> take-home outside IR35 and <strong>£66,400</strong> inside IR35.</p>
+<h2>What it leaves out</h2>
+<p>It does not include pension contributions, student loan repayments, business expenses beyond accountancy, VAT or other income, and the umbrella sheet uses England, Wales and Northern Ireland rates. It assumes all company profit is paid out as dividends in the same year. It is an estimate, not tax advice.</p>
+<p>Prefer to work in the browser? Use the <a href="/#calculator">online IR35 calculator</a>.</p>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-text">ir35guide.co.uk — Free UK IR35 guide & contractor calculator. Not financial advice. Last updated: October 2026.</div>
+    <div class="footer-links">
+      <a href="/#calculator" class="footer-link">Calculator</a>
+      <a href="/blog.html" class="footer-link">Blog</a>
+      <a href="/about.html" class="footer-link">About</a>
+      <a href="/privacy.html" class="footer-link">Privacy</a>
+      <a href="/terms.html" class="footer-link">Terms</a>
+      <a href="mailto:hello@ir35guide.co.uk" class="footer-link">Contact</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ─── COOKIE CONSENT BANNER ─── -->
+<div id="cookie-banner" role="dialog" aria-label="Cookie consent">
+  <p>
+    We use cookies to understand how you use this site and improve it. No personal data is sold or shared.
+    See our <a href="/privacy.html">Privacy Policy</a>.
+  </p>
+  <div class="cookie-btns">
+    <button class="btn-decline" onclick="cookieChoice(false)">Decline</button>
+    <button class="btn-accept" onclick="cookieChoice(true)">Accept Analytics</button>
+  </div>
+</div>
+
+<script>
+function cookieChoice(accepted) {
+  localStorage.setItem('cookie_consent', accepted ? 'accepted' : 'declined');
+  document.getElementById('cookie-banner').classList.remove('show');
+  if (accepted) loadGA();
+}
+document.addEventListener('DOMContentLoaded', function() {
+  var consent = localStorage.getItem('cookie_consent');
+  if (!consent) {
+    setTimeout(function() {
+      document.getElementById('cookie-banner').classList.add('show');
+    }, 1200);
+  } else if (consent === 'accepted') {
+    loadGA();
+  }
+});
+</script>
+</body>
+</html>
