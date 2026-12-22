@@ -32,6 +32,8 @@
 
   function loadGA() {
     if (!GA_ID) return;
+    if (window.__smeddumConsentGaLoaded) return;
+    window.__smeddumConsentGaLoaded = true;
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
@@ -50,9 +52,11 @@
 
   function loadAdSense() {
     if (!ADSENSE) return;
+    if (document.querySelector('script[src*="pagead/js/adsbygoogle.js"]')) return;
     var s = document.createElement("script");
     s.async = true;
     s.crossOrigin = "anonymous";
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADSENSE;
     document.head.appendChild(s);
   }
 
@@ -61,9 +65,24 @@
     // "no" loads nothing at all.
   }
 
+  function syncLegacyChoice(v) {
+    try { localStorage.setItem("cookie_consent", v === "yes" ? "accepted" : "declined"); } catch (e) {}
+  }
+
   // Consent already given on a previous visit.
   var prior = stored();
   if (prior === "yes" || prior === "no") {
+    syncLegacyChoice(prior);
+    apply(prior);
+    return;
+  }
+
+  // Migrate a choice made by the older in-page banner.
+  var legacy;
+  try { legacy = localStorage.getItem("cookie_consent"); } catch (e) { legacy = null; }
+  if (legacy === "accepted" || legacy === "declined") {
+    prior = legacy === "accepted" ? "yes" : "no";
+    save(prior);
     apply(prior);
     return;
   }
@@ -79,6 +98,29 @@
   });
 
   function banner() {
+    var existing = document.getElementById("cookie-banner");
+    if (existing) {
+      function chooseExisting(value) {
+        save(value);
+        syncLegacyChoice(value);
+        apply(value);
+        existing.classList.remove("show");
+      }
+      var accept = existing.querySelector(".btn-accept");
+      var decline = existing.querySelector(".btn-decline");
+      if (accept) accept.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        chooseExisting("yes");
+      }, true);
+      if (decline) decline.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        chooseExisting("no");
+      }, true);
+      return;
+    }
+
     var bar = document.createElement("div");
     bar.setAttribute("role", "dialog");
     bar.setAttribute("aria-label", "Cookie consent");
@@ -107,6 +149,7 @@
       ].join(";");
       b.addEventListener("click", function () {
         save(value);
+        syncLegacyChoice(value);
         apply(value);
         bar.remove();
       });
