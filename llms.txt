@@ -9,7 +9,7 @@ IR35Guide.co.uk provides a free browser-based UK IR35 calculator, inside vs outs
 - https://ir35guide.co.uk/ - IR35 calculator UK
 - https://ir35guide.co.uk/calculator.html - outside IR35 calculator
 - https://ir35guide.co.uk/blog/inside-vs-outside-ir35-take-home-pay.html - inside vs outside IR35 take-home pay
-- https://ir35guide.co.uk/blog/ir35-april-2026-small-company-threshold-changes.html - April 2026 small company threshold changes
+- https://ir35guide.co.uk/blog/ir35-april-2026-small-company-threshold-changes.html - small company thresholds and when they take effect
 - https://ir35guide.co.uk/blog/ir35-insurance-cost.html - IR35 insurance cost UK
 - https://ir35guide.co.uk/blog/hmrc-cest-tool-problems.html - HMRC CEST tool problems
 
